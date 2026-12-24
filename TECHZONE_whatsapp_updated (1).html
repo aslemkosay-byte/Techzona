@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>TECHZONE — электроника</title>
+<style>
+:root{--bg:#090909;--panel:#141414;--orange:#ff6a00;--muted:#aaa;--line:#292929}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#321500 0,transparent 32%),var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090909eF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px);padding:14px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px;text-shadow:0 0 16px #ff6a00}.logo span{color:var(--orange)}
+.cartbtn,.primary{border:0;background:linear-gradient(135deg,#ff8a00,#ff4d00);color:#fff;font-weight:800;padding:12px 17px;border-radius:12px;cursor:pointer;box-shadow:0 0 18px #ff6a0044}
+.hero{padding:55px 5% 35px;max-width:1100px;margin:auto}.eyebrow{color:var(--orange);font-weight:800;letter-spacing:3px}
+h1{font-size:clamp(38px,8vw,72px);line-height:.98;margin:12px 0;text-transform:uppercase;text-shadow:0 5px 0 #542000,0 0 28px #ff6a0066}
+.hero p{color:#bbb;max-width:560px;line-height:1.6}.hero .primary{display:inline-block;text-decoration:none;margin-top:12px}
+.wrap{max-width:1100px;margin:auto;padding:15px 5% 60px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 25px}
+input,select{background:#171717;border:1px solid #333;color:white;border-radius:10px;padding:13px;font-size:15px;min-width:0}
+#search{flex:1;min-width:180px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{background:#171717;color:#ddd;border:1px solid #333;padding:10px 13px;border-radius:30px;cursor:pointer}.filter.active{border-color:var(--orange);color:var(--orange)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:linear-gradient(145deg,#1b1b1b,#101010);border:1px solid #292929;border-radius:18px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#a8460a;box-shadow:0 8px 30px #ff6a0018}
+.pic{height:155px;background:radial-gradient(circle,#3a1a08,#171717 65%);display:flex;align-items:center;justify-content:center;font-size:68px}
+.info{padding:15px}.tag{font-size:11px;color:var(--orange);text-transform:uppercase;letter-spacing:1px}.info h3{margin:8px 0;font-size:18px}.desc{font-size:13px;color:#aaa;min-height:32px}.price{font-size:21px;font-weight:900;margin:13px 0}.add{width:100%;padding:11px;border-radius:10px;background:#21150e;color:#ff8a38;border:1px solid #8b3d0a;font-weight:800;cursor:pointer}
+.note{color:#999;font-size:13px;line-height:1.5;margin-top:22px}.footer{border-top:1px solid var(--line);padding:25px 5%;text-align:center;color:#888;font-size:13px}
+.overlay{display:none;position:fixed;inset:0;background:#000b;z-index:10;justify-content:center;align-items:center;padding:15px}.modal{background:#151515;border:1px solid #66300e;border-radius:18px;padding:20px;width:min(480px,100%);max-height:90vh;overflow:auto}.modal h2{margin-top:0}.close{float:right;background:none;color:white;border:0;font-size:24px;cursor:pointer}.cartline{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #333;padding:10px 0}.qty button{background:#333;color:white;border:0;border-radius:6px;padding:5px 9px}.wide{width:100%;margin-top:10px}.empty{color:#999;text-align:center;padding:20px}
+@media(max-width:480px){header{padding:12px 4%}.logo{font-size:21px}.hero{padding-top:40px}.pic{height:135px}}
+</style>
+</head>
+<body>
+<header><div class="logo">TECH<span>ZONE</span></div><button class="cartbtn" onclick="openCart()">Корзина <span id="count">0</span></button></header>
+<section class="hero">
+ <div class="eyebrow">ТЕХНОЛОГИИ БЛИЖЕ</div>
+ <h1>Твоя техника.<br><span style="color:#ff6a00">Твой стиль.</span></h1>
+ <p>Смартфоны, ноутбуки, наушники и аксессуары. Выбирай товары и отправляй заказ прямо в WhatsApp.</p>
+ <a class="primary" href="#catalog">Смотреть каталог ↓</a>
+</section>
+<main class="wrap" id="catalog">
+ <h2>Каталог <span style="color:#ff6a00">TECHZONE</span></h2>
+ <div class="toolbar"><input id="search" placeholder="Найти товар..." oninput="render()"></div>
+ <div class="filters" id="filters"></div>
+ <div class="grid" id="products"></div>
+ <p class="note">* Каталог демонстрационный. Перед публикацией замени товары, цены, описания и контакты на свои. Наличие и стоимость уточняются при подтверждении заказа.</p>
+</main>
+<footer class="footer">© 2026 TECHZONE · Электроника и аксессуары</footer>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><div class="modal">
+ <button class="close" onclick="closeCart()">×</button><h2>Твоя корзина</h2><div id="cartitems"></div><h3 id="total">Итого: 0 ₸</h3>
+ <input id="customer" class="wide" placeholder="Твоё имя">
+ <input id="phone" class="wide" placeholder="Номер телефона">
+ <textarea id="comment" class="wide" rows="3" style="background:#171717;color:white;border:1px solid #333;border-radius:10px;padding:12px" placeholder="Город / доставка / комментарий"></textarea>
+ <button class="primary wide" onclick="checkout()">Заказать через WhatsApp</button>
+ <p class="note">Оплата Kaspi переводом согласуется после подтверждения заказа в WhatsApp. Не отправляй данные карты или SMS-коды.</p>
+</div></div>
+<script>
+const WHATSAPP_NUMBER = "77087267933"; // WhatsApp номер TECHZONE, без плюса и пробелов
+const categories=["Все","Смартфоны","Ноутбуки","Наушники","Аксессуары"];
+const products=[
+{id:1,name:"Смартфон Nova X",cat:"Смартфоны",price:189990,desc:"Большой экран · 256 ГБ памяти",emoji:"📱"},
+{id:2,name:"Смартфон Pulse Pro",cat:"Смартфоны",price:249990,desc:"Камера высокого разрешения",emoji:"📲"},
+{id:3,name:"Ноутбук AirBook 15",cat:"Ноутбуки",price:329990,desc:"Для учёбы, работы и дома",emoji:"💻"},
+{id:4,name:"Игровой ноутбук GX",cat:"Ноутбуки",price:599990,desc:"Мощная система для игр",emoji:"🖥️"},
+{id:5,name:"Наушники Wave",cat:"Наушники",price:29990,desc:"Беспроводной звук и микрофон",emoji:"🎧"},
+{id:6,name:"Наушники Studio Max",cat:"Наушники",price:64990,desc:"Комфорт и глубокий бас",emoji:"🎵"},
+{id:7,name:"Умные часы Fit",cat:"Аксессуары",price:39990,desc:"Уведомления и спорт-режимы",emoji:"⌚"},
+{id:8,name:"Зарядка Fast 30W",cat:"Аксессуары",price:8990,desc:"Компактный адаптер питания",emoji:"🔌"}
+];
+let active="Все",cart={};
+const money=n=>n.toLocaleString("ru-RU")+" ₸";
+function renderFilters(){document.getElementById("filters").innerHTML=categories.map(c=>`<button class="filter ${active===c?'active':''}" onclick="active='${c}';renderFilters();render()">${c}</button>`).join("")}
+function render(){let q=document.getElementById("search").value.toLowerCase();let list=products.filter(p=>(active==="Все"||p.cat===active)&&(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(q));document.getElementById("products").innerHTML=list.map(p=>`<article class="card"><div class="pic">${p.emoji}</div><div class="info"><div class="tag">${p.cat}</div><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price">${money(p.price)}</div><button class="add" onclick="add(${p.id})">＋ В корзину</button></div></article>`).join("")||'<div class="empty">Ничего не найдено</div>'}
+function add(id){cart[id]=(cart[id]||0)+1;updateCount()}
+function updateCount(){document.getElementById("count").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function openCart(){document.getElementById("overlay").style.display="flex";drawCart()}
+function closeCart(){document.getElementById("overlay").style.display="none"}
+function drawCart(){let entries=Object.entries(cart).filter(([id,n])=>n>0);document.getElementById("cartitems").innerHTML=entries.length?entries.map(([id,n])=>{let p=products.find(x=>x.id==id);return `<div class="cartline"><div>${p.name}<br><small>${money(p.price)} × ${n}</small></div><div class="qty"><button onclick="change(${id},-1)">−</button> ${n} <button onclick="change(${id},1)">＋</button></div></div>`}).join(""):'<div class="empty">Корзина пока пустая</div>';let total=entries.reduce((s,[id,n])=>s+products.find(p=>p.id==id).price*n,0);document.getElementById("total").textContent="Итого: "+money(total)}
+function change(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);updateCount();drawCart()}
+function checkout(){let entries=Object.entries(cart).filter(([id,n])=>n>0);if(!entries.length){alert("Добавь товары в корзину");return}let name=document.getElementById("customer").value.trim();let phone=document.getElementById("phone").value.trim();if(!name||!phone){alert("Укажи имя и номер телефона");return}let lines=entries.map(([id,n])=>{let p=products.find(x=>x.id==id);return `• ${p.name} — ${n} шт. — ${money(p.price*n)}`});let total=entries.reduce((s,[id,n])=>s+products.find(p=>p.id==id).price*n,0);let msg=`Здравствуйте! Хочу оформить заказ в TECHZONE:%0A${encodeURIComponent(lines.join("\n"))}%0AИтого: ${encodeURIComponent(money(total))}%0AИмя: ${encodeURIComponent(name)}%0AТелефон: ${encodeURIComponent(phone)}%0AКомментарий: ${encodeURIComponent(document.getElementById("comment").value)}`;if(WHATSAPP_NUMBER==="77000000000"){alert("Сначала укажи свой WhatsApp номер в файле index.html (WHATSAPP_NUMBER).");return}window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`,"_blank")}
+renderFilters();render();
+</script>
+</body></html>
